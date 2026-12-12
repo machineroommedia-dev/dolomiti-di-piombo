@@ -63,7 +63,7 @@ a{color:var(--main)}
 <img class="logo" src="logo.webp" alt="Swadeshi hotels">
 <h1>Dolomiti di piombo</h1>
 <p class="sub">Gli anni neri del terrorismo in Alto Adige. Peter Disertori racconta il suo romanzo storico.</p>
-<div class="ribbon" id="dateRibbon">Giovedì 22 gennaio 2026, ore 18,00</div>
+<div class="ribbon" id="dateRibbon">Venerdì 22 gennaio 2027, ore 18,00</div>
 <p class="where">Hotel Eurocongressi - La Rondinaia · Via Lionello Fiumi 24, Cavaion Veronese</p>
 <div class="acts"><a class="btn fill" href="#calendario">Aggiungi al calendario</a><a class="btn" href="#info">Chiedi informazioni</a></div>
 </div>
@@ -126,8 +126,8 @@ a{color:var(--main)}
 <div class="wrap when">
 <div>
 <h2>Quando</h2>
-<p class="big" id="bigDate">22 gennaio 2026</p>
-<p style="font-size:20px;margin:8px 0 0">Giovedì, ore 18,00</p>
+<p class="big" id="bigDate">22 gennaio 2027</p>
+<p style="font-size:20px;margin:8px 0 0">Venerdì, ore 18,00</p>
 <div class="cal">
 <a class="btn fill" id="gcal" href="#">Google Calendar</a>
 <a class="btn" id="ocal" href="#">Outlook</a>
@@ -180,7 +180,7 @@ textarea{min-height:120px;resize:vertical}
 {
 const EV = {
   title: 'Dolomiti di piombo - Peter Disertori presenta il suo romanzo storico',
-  start: '20260122T170000Z', end: '20260122T190000Z',
+  start: '20270122T170000Z', end: '20270122T190000Z',
   place: 'Hotel Eurocongressi - La Rondinaia, Via Lionello Fiumi 24, Cavaion Veronese',
   text: 'Gli anni neri del terrorismo in Alto Adige. Presentazione del romanzo storico con l\'autore Peter Disertori.'
 };
@@ -188,7 +188,7 @@ const enc = encodeURIComponent;
 document.getElementById('gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + enc(EV.title) + '&dates=' + EV.start + '/' + EV.end + '&details=' + enc(EV.text) + '&location=' + enc(EV.place);
 const iso = (s) => s.replace(/(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z/, '$1-$2-$3T$4:$5:$6Z');
 document.getElementById('ocal').href = 'https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject=' + enc(EV.title) + '&startdt=' + iso(EV.start) + '&enddt=' + iso(EV.end) + '&location=' + enc(EV.place) + '&body=' + enc(EV.text);
-const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Dolomiti di piombo//IT','BEGIN:VEVENT','UID:dolomiti-di-piombo-20260122@evento','DTSTAMP:20260101T000000Z','DTSTART:' + EV.start,'DTEND:' + EV.end,'SUMMARY:' + EV.title,'LOCATION:' + EV.place.replace(/,/g, '\\,'),'DESCRIPTION:' + EV.text.replace(/,/g, '\\,'),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Dolomiti di piombo//IT','BEGIN:VEVENT','UID:dolomiti-di-piombo-20270122@evento','DTSTAMP:20260101T000000Z','DTSTART:' + EV.start,'DTEND:' + EV.end,'SUMMARY:' + EV.title,'LOCATION:' + EV.place.replace(/,/g, '\\,'),'DESCRIPTION:' + EV.text.replace(/,/g, '\\,'),'END:VEVENT','END:VCALENDAR'].join('\r\n');
 
 const icsBtn = document.getElementById('ics');
 const calMsg = document.getElementById('calMsg');
