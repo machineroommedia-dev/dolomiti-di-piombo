@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dolomiti di piombo – presentazione</title>
-<meta name="claude:search" content="Pagina evento per la presentazione di un romanzo storico: data, luogo, copertine dei libri, locandina, pulsanti per aggiungere l'evento al calendario e modulo per chiedere informazioni. Grande illustrazione di montagne dolomitiche al tramonto in toni verde scuro, crema e bordeaux. Simile a una landing page o a un invito per un evento culturale.">
+<meta name="claude:search" content="Pagina evento per la presentazione di un romanzo storico: data, luogo, copertine dei libri, locandina, pulsanti per aggiungere l'evento al calendario. Grande illustrazione di montagne dolomitiche al tramonto in toni verde scuro, crema e bordeaux. Simile a una landing page o a un invito per un evento culturale.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
@@ -65,7 +65,7 @@ a{color:var(--main)}
 <p class="sub">Gli anni neri del terrorismo in Alto Adige. Peter Disertori racconta il suo romanzo storico.</p>
 <div class="ribbon" id="dateRibbon">Venerdì 22 gennaio 2027, ore 18,00</div>
 <p class="where">Hotel Eurocongressi - La Rondinaia · Via Lionello Fiumi 24, Cavaion Veronese</p>
-<div class="acts"><a class="btn fill" href="#calendario">Aggiungi al calendario</a><a class="btn" href="#info">Chiedi informazioni</a></div>
+<div class="acts"><a class="btn fill" href="#calendario">Aggiungi al calendario</a><a class="btn" href="#libro">Il romanzo</a></div>
 </div>
 </header>
 
@@ -93,7 +93,7 @@ a{color:var(--main)}
 <h2>Il romanzo</h2>
 <p class="lead">Peter Disertori presenta <em>Dolomiti di piombo</em>, romanzo storico sugli anni neri del terrorismo in Alto Adige.</p>
 <p>Il libro è uscito anche in tedesco con il titolo <em>Anschlag auf Bozen</em>. Durante la serata l'autore racconta il romanzo e il periodo storico in cui è ambientato.</p>
-<p><a class="btn fill" href="#info">Prenota o chiedi informazioni</a></p>
+<p><a class="btn fill" href="#calendario">Aggiungi al calendario</a></p>
 </div>
 </div>
 </section>
@@ -144,37 +144,6 @@ a{color:var(--main)}
 </div>
 </section>
 
-<style>
-.info{background:var(--deep);color:#F3E9D8}
-.info h2{color:#F3E9D8}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px;max-width:820px}
-label{display:grid;gap:6px;font-size:15px}
-label.full,.full{grid-column:1/-1}
-input,textarea,select{font:16px "Libre Baskerville",Georgia,serif;padding:12px;border-radius:6px;border:1px solid #3a4c42;background:#0e1813;color:#F3E9D8;min-height:48px}
-textarea{min-height:120px;resize:vertical}
-.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px}
-.chk input{min-height:0;width:22px;height:22px;flex:none;margin-top:2px}
-#formMsg{min-height:1.5em;font-size:15px}
-@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="info" id="info">
-<div class="wrap">
-<h2>Richiedi informazioni</h2>
-<p style="max-width:60ch;opacity:.9">Scrivi qui per chiedere informazioni sulla serata o per segnalare la tua presenza.</p>
-<form id="f" novalidate>
-<label>Nome e cognome<input name="nome" required autocomplete="name"></label>
-<label>Email<input name="email" type="email" required autocomplete="email"></label>
-<label>Telefono<input name="telefono" type="tel" autocomplete="tel"></label>
-<label>Persone<select name="persone"><option>1</option><option>2</option><option>3</option><option>4</option><option>5 o più</option></select></label>
-<label class="full">Messaggio<textarea name="messaggio" placeholder="La tua domanda o richiesta"></textarea></label>
-<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-<label class="chk full"><input type="checkbox" name="privacy" required>Acconsento al trattamento dei miei dati per ricevere una risposta a questa richiesta.</label>
-<div class="full" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn fill" type="submit">Invia richiesta</button></div>
-<p id="formMsg" class="full" role="status"></p>
-</form>
-</div>
-</section>
-
 <footer style="padding:28px 0;font-size:14px;color:var(--soft)"><div class="wrap">Dolomiti di piombo · Presentazione con l'autore Peter Disertori · Swadeshi hotels</div></footer>
 
 <script>
@@ -219,26 +188,6 @@ document.getElementById('gPrev').addEventListener('click', () => step(-1));
 document.getElementById('gNext').addEventListener('click', () => step(1));
 gal.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
 
-const f = document.getElementById('f'), msg = document.getElementById('formMsg');
-const W3F_KEY = ''; // chiave Web3Forms: le richieste arrivano via email agli organizzatori
-f.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const v = Object.fromEntries(new FormData(f));
-  if (v.botcheck) return;
-  if (!v.nome || !v.email || !/^\S+@\S+\.\S+$/.test(v.email)) { msg.textContent = 'Inserisci nome ed email validi.'; return; }
-  if (!v.privacy) { msg.textContent = 'Serve il consenso al trattamento dei dati.'; return; }
-  if (!W3F_KEY) { msg.textContent = 'Il modulo non è ancora attivo: riprova tra poco.'; return; }
-  const btn = f.querySelector('button[type=submit]'); btn.disabled = true; msg.textContent = 'Invio in corso…';
-  try {
-    const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ access_key: W3F_KEY, subject: 'Richiesta informazioni - Dolomiti di piombo', from_name: 'Sito Dolomiti di piombo', replyto: v.email,
-        Nome: v.nome, Email: v.email, Telefono: v.telefono || '-', Persone: v.persone, Messaggio: v.messaggio || '-' }) });
-    const j = await r.json().catch(() => ({}));
-    if (r.ok && j.success !== false) { msg.textContent = 'Grazie, la tua richiesta è stata inviata. Ti risponderemo al più presto.'; f.reset(); }
-    else msg.textContent = 'Invio non riuscito. Riprova tra qualche minuto.';
-  } catch (err) { msg.textContent = 'Invio non riuscito: controlla la connessione e riprova.'; }
-  btn.disabled = false;
-});
 }
 </script>
 </body>
