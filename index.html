@@ -160,15 +160,16 @@ textarea{min-height:120px;resize:vertical}
 <section class="info" id="info">
 <div class="wrap">
 <h2>Richiedi informazioni</h2>
-<p style="max-width:60ch;opacity:.9">Scrivi qui per chiedere informazioni sulla serata o per segnalare la tua presenza, oppure manda una email a <a href="mailto:peter@disertori.com" style="color:#F3E9D8">peter@disertori.com</a>.</p>
+<p style="max-width:60ch;opacity:.9">Scrivi qui per chiedere informazioni sulla serata o per segnalare la tua presenza.</p>
 <form id="f" novalidate>
 <label>Nome e cognome<input name="nome" required autocomplete="name"></label>
 <label>Email<input name="email" type="email" required autocomplete="email"></label>
 <label>Telefono<input name="telefono" type="tel" autocomplete="tel"></label>
 <label>Persone<select name="persone"><option>1</option><option>2</option><option>3</option><option>4</option><option>5 o più</option></select></label>
 <label class="full">Messaggio<textarea name="messaggio" placeholder="La tua domanda o richiesta"></textarea></label>
+<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 <label class="chk full"><input type="checkbox" name="privacy" required>Acconsento al trattamento dei miei dati per ricevere una risposta a questa richiesta.</label>
-<div class="full" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn fill" type="submit">Invia richiesta</button><button class="btn" type="button" id="copyReq" hidden style="color:#F3E9D8">Copia la richiesta</button></div>
+<div class="full" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn fill" type="submit">Invia richiesta</button></div>
 <p id="formMsg" class="full" role="status"></p>
 </form>
 </div>
@@ -218,27 +219,25 @@ document.getElementById('gPrev').addEventListener('click', () => step(-1));
 document.getElementById('gNext').addEventListener('click', () => step(1));
 gal.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
 
-const f = document.getElementById('f'), msg = document.getElementById('formMsg'), copyBtn = document.getElementById('copyReq');
-const ORG_EMAIL = 'peter@disertori.com'; // indirizzo degli organizzatori: quando c'è, il modulo apre una email già compilata
-let last = '';
+const f = document.getElementById('f'), msg = document.getElementById('formMsg');
+const W3F_KEY = ''; // chiave Web3Forms: le richieste arrivano via email agli organizzatori
 f.addEventListener('submit', async (e) => {
   e.preventDefault();
   const v = Object.fromEntries(new FormData(f));
+  if (v.botcheck) return;
   if (!v.nome || !v.email || !/^\S+@\S+\.\S+$/.test(v.email)) { msg.textContent = 'Inserisci nome ed email validi.'; return; }
   if (!v.privacy) { msg.textContent = 'Serve il consenso al trattamento dei dati.'; return; }
-  last = 'Richiesta informazioni - Dolomiti di piombo\nNome: ' + v.nome + '\nEmail: ' + v.email + '\nTelefono: ' + (v.telefono || '-') + '\nPersone: ' + v.persone + '\nMessaggio: ' + (v.messaggio || '-');
-  copyBtn.hidden = false;
-  if (ORG_EMAIL) {
-    const a = document.createElement('a');
-    a.href = 'mailto:' + ORG_EMAIL + '?subject=' + enc('Informazioni - Dolomiti di piombo') + '&body=' + enc(last);
-    a.click();
-    msg.textContent = 'Si apre la tua email con la richiesta già scritta: premi Invia. Se non si apre, copia la richiesta e inviala a ' + ORG_EMAIL + '.';
-  } else {
-    msg.textContent = 'Richiesta pronta: copiala e inviala agli organizzatori.';
-  }
-});
-copyBtn.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(last); msg.textContent = 'Richiesta copiata.'; } catch (e) { msg.textContent = last; }
+  if (!W3F_KEY) { msg.textContent = 'Il modulo non è ancora attivo: riprova tra poco.'; return; }
+  const btn = f.querySelector('button[type=submit]'); btn.disabled = true; msg.textContent = 'Invio in corso…';
+  try {
+    const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ access_key: W3F_KEY, subject: 'Richiesta informazioni - Dolomiti di piombo', from_name: 'Sito Dolomiti di piombo', replyto: v.email,
+        Nome: v.nome, Email: v.email, Telefono: v.telefono || '-', Persone: v.persone, Messaggio: v.messaggio || '-' }) });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.success !== false) { msg.textContent = 'Grazie, la tua richiesta è stata inviata. Ti risponderemo al più presto.'; f.reset(); }
+    else msg.textContent = 'Invio non riuscito. Riprova tra qualche minuto.';
+  } catch (err) { msg.textContent = 'Invio non riuscito: controlla la connessione e riprova.'; }
+  btn.disabled = false;
 });
 }
 </script>
