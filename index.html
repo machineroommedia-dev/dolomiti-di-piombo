@@ -160,7 +160,7 @@ textarea{min-height:120px;resize:vertical}
 <section class="info" id="info">
 <div class="wrap">
 <h2>Richiedi informazioni</h2>
-<p style="max-width:60ch;opacity:.9">Scrivi qui per chiedere informazioni sulla serata o per segnalare la tua presenza.</p>
+<p style="max-width:60ch;opacity:.9">Scrivi qui per chiedere informazioni sulla serata o per segnalare la tua presenza, oppure manda una email a <a href="mailto:peter@disertori.com" style="color:#F3E9D8">peter@disertori.com</a>.</p>
 <form id="f" novalidate>
 <label>Nome e cognome<input name="nome" required autocomplete="name"></label>
 <label>Email<input name="email" type="email" required autocomplete="email"></label>
@@ -219,7 +219,7 @@ document.getElementById('gNext').addEventListener('click', () => step(1));
 gal.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
 
 const f = document.getElementById('f'), msg = document.getElementById('formMsg'), copyBtn = document.getElementById('copyReq');
-const ORG_EMAIL = ''; // indirizzo degli organizzatori: quando c'è, il modulo apre una email già compilata
+const ORG_EMAIL = 'peter@disertori.com'; // indirizzo degli organizzatori: quando c'è, il modulo apre una email già compilata
 let last = '';
 f.addEventListener('submit', async (e) => {
   e.preventDefault();
